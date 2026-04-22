@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Aditi Nitin Apugade</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --primary: #8b5cf6;
+            --secondary: #3b82f6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .resume-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .print-btn {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.3s;
+        }
+
+        .print-btn:hover {
+            opacity: 0.9;
+        }
+
+        header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            margin: 0 0 10px 0;
+            background: linear-gradient(to right, #ffffff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin: 0 0 15px 0;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            margin-top: 0;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .item {
+            margin-bottom: 20px;
+        }
+
+        .item h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.1rem;
+            color: #e2e8f0;
+        }
+
+        .item .meta {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skills-list span {
+            background: rgba(139, 92, 246, 0.1);
+            color: #a5b4fc;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        ul {
+            padding-left: 20px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 0;
+            }
+
+            .resume-container {
+                box-shadow: none;
+                border: none;
+                padding: 20px;
+                background: white;
+            }
+
+            h1 {
+                -webkit-text-fill-color: black;
+                background: none;
+            }
+
+            .subtitle,
+            .item .meta {
+                color: #555;
+            }
+
+            .contact-info,
+            .item p,
+            ul {
+                color: #333;
+            }
+
+            .item h3,
+            h2 {
+                color: #000;
+                border-bottom-color: #ccc;
+            }
+
+            .skills-list span {
+                background: #f0f0f0;
+                color: #000;
+                border: 1px solid #ccc;
+            }
+
+            .print-btn {
+                display: none;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resume-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="resume-container">
+        <button class="print-btn" onclick="window.print()"><i class="fas fa-print"></i> Print / Save PDF</button>
+
+        <header>
+            <h1>Aditi Nitin Apugade</h1>
+            <p class="subtitle">Computer Science Student</p>
+            <div class="contact-info">
+                <span><i class="fas fa-envelope"></i> aditiapugade12@gmail.com</span>
+                <span><i class="fas fa-map-marker-alt"></i> Phalkewadi, Maharashtra, India</span>
+                <span><i class="fab fa-linkedin"></i> linkedin.com/in/aditi-a-782855332</span>
+            </div>
+        </header>
+
+        <div class="grid">
+            <div class="left-col">
+                <div class="section">
+                    <h2>Profile</h2>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">Passionate and motivated Computer Science
+                        student interested in web development, data analysis, and cybersecurity. Enjoy building
+                        innovative real-world solutions and continuously learning new technologies.</p>
+                </div>
+
+                <div class="section">
+                    <h2>Projects</h2>
+                    <div class="item">
+                        <h3>Fruits & Vegetables Cleaning Machine</h3>
+                        <div class="meta">Automation & Hardware | Patent in process</div>
+                        <p>Automated washing and filtration system designed to detect and remove contaminants from
+                            produce.</p>
+                    </div>
+                    <div class="item">
+                        <h3>Eco-Friendly Ink Production</h3>
+                        <div class="meta">Sustainability | Second patent planned</div>
+                        <p>A sustainable and eco-friendly solution to produce ink from Sugarcane Trash Ash.</p>
+                    </div>
+                    <div class="item">
+                        <h3>Time2Focus App</h3>
+                        <div class="meta">UI/UX Design | Prototype</div>
+                        <p>A productivity-focused mobile application designed in Figma to help users improve focus and
+                            manage time effectively. The project includes user research, wireframing, and high-fidelity
+                            UI design with a clean and intuitive interface.</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Academics</h2>
+                    <div class="item">
+                        <h3>First Year Engineering</h3>
+                        <div class="meta">CGPA: 9.10</div>
+                    </div>
+                    <div class="item">
+                        <h3>XII Std</h3>
+                        <div class="meta">KODOLI Highschool</div>
+                        <p>Score: 81%</p>
+                    </div>
+                    <div class="item">
+                        <h3>X Std</h3>
+                        <div class="meta">KBP Ashta</div>
+                        <p>Score: 95%</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-col">
+                <div class="section">
+                    <h2>Technical Skills</h2>
+                    <div class="skills-list">
+                        <span>C Programming</span>
+                        <span>Python (Data Analysis)</span>
+                        <span>Data Structures</span>
+                        <span>UI/UX Design</span>
+                        <span>DBMS</span>
+                        <span>Operating Systems</span>
+                        <span>Computer Organization</span>
+                        <span>Web Development</span>
+                        <span>AI Prompt Engineering</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Achievements</h2>
+                    <ul>
+                        <li>Participated in MSME Hackathon</li>
+                        <li>Participated in Ideathon</li>
+                        <li>First Patent currently in progress</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>Strengths</h2>
+                    <div class="skills-list">
+                        <span>Problem-solving</span>
+                        <span>Quick Learner</span>
+                        <span>Creativity</span>
+                        <span>Team Player</span>
+                        <span>Adaptability</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Personal</h2>
+                    <div class="item">
+                        <h3>Languages</h3>
+                        <p>English, Hindi, Marathi</p>
+                    </div>
+                    <div class="item">
+                        <h3>Hobbies</h3>
+                        <p>Singing, Writing Songs, Learning New Technologies</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
